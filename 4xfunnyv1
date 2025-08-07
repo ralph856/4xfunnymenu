@@ -1,0 +1,154 @@
+(function(){
+  if(window._4xFunnyMenuInjected) return;
+  window._4xFunnyMenuInjected = true;
+
+  // Inject CSS styles
+  const style = document.createElement('style');
+  style.textContent = `
+    #_4xFunnyMenu {
+      position: fixed;
+      top: 20px; right: 20px;
+      width: 180px;
+      background: #222;
+      color: #eee;
+      font-family: monospace, monospace;
+      font-size: 14px;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.8);
+      z-index: 999999999;
+      user-select: none;
+      padding: 10px;
+    }
+    #_4xFunnyMenu h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      text-align: center;
+      color: #ff4081;
+      cursor: default;
+    }
+    #_4xFunnyMenu button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      background: #444;
+      border: none;
+      border-radius: 5px;
+      color: #eee;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #_4xFunnyMenu button:hover {
+      background: #ff4081;
+      color: #222;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Create menu container
+  const menu = document.createElement('div');
+  menu.id = '_4xFunnyMenu';
+  menu.innerHTML = `
+    <h3>4xFunnyMenu 😂</h3>
+    <button id="wiggleTextBtn">Toggle Wiggle Text</button>
+    <button id="rainbowBgBtn">Rainbow Background</button>
+    <button id="emojiSpamBtn">Spam Emojis</button>
+    <button id="invertColorsBtn">Invert Colors</button>
+    <button id="close4xFunnyMenuBtn">Close Menu</button>
+  `;
+  document.body.appendChild(menu);
+
+  // State vars
+  let wiggleActive = false;
+  let wiggleInterval;
+  let rainbowActive = false;
+  let rainbowInterval;
+  let emojiSpamActive = false;
+  let emojiInterval;
+  let invertActive = false;
+
+  // Wiggle text effect
+  function toggleWiggle() {
+    if (wiggleActive) {
+      clearInterval(wiggleInterval);
+      document.body.style.transform = '';
+      wiggleActive = false;
+    } else {
+      let angle = 0;
+      wiggleInterval = setInterval(() => {
+        angle = angle === 2 ? -2 : 2;
+        document.body.style.transform = `rotate(${angle}deg)`;
+      }, 100);
+      wiggleActive = true;
+    }
+  }
+
+  // Rainbow background effect
+  function toggleRainbow() {
+    if (rainbowActive) {
+      clearInterval(rainbowInterval);
+      document.body.style.background = '';
+      rainbowActive = false;
+    } else {
+      let hue = 0;
+      rainbowInterval = setInterval(() => {
+        hue = (hue + 10) % 360;
+        document.body.style.background = `hsl(${hue}, 100%, 85%)`;
+      }, 150);
+      rainbowActive = true;
+    }
+  }
+
+  // Emoji spam effect
+  function toggleEmojiSpam() {
+    if (emojiSpamActive) {
+      clearInterval(emojiInterval);
+      emojiSpamActive = false;
+    } else {
+      emojiInterval = setInterval(() => {
+        const emojis = ['😂', '🤣', '😜', '👾', '🤪', '🔥', '🌈', '🍕', '👻', '💩'];
+        const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+        const span = document.createElement('span');
+        span.textContent = emoji;
+        span.style.position = 'fixed';
+        span.style.left = Math.random() * window.innerWidth + 'px';
+        span.style.top = Math.random() * window.innerHeight + 'px';
+        span.style.fontSize = '24px';
+        span.style.userSelect = 'none';
+        span.style.pointerEvents = 'none';
+        span.style.zIndex = 9999999999;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 3000);
+      }, 300);
+      emojiSpamActive = true;
+    }
+  }
+
+  // Invert colors effect
+  function toggleInvert() {
+    if (invertActive) {
+      document.body.style.filter = '';
+      invertActive = false;
+    } else {
+      document.body.style.filter = 'invert(1) hue-rotate(180deg)';
+      invertActive = true;
+    }
+  }
+
+  // Hook buttons
+  menu.querySelector('#wiggleTextBtn').onclick = toggleWiggle;
+  menu.querySelector('#rainbowBgBtn').onclick = toggleRainbow;
+  menu.querySelector('#emojiSpamBtn').onclick = toggleEmojiSpam;
+  menu.querySelector('#invertColorsBtn').onclick = toggleInvert;
+  menu.querySelector('#close4xFunnyMenuBtn').onclick = () => {
+    if(wiggleActive) clearInterval(wiggleInterval);
+    if(rainbowActive) clearInterval(rainbowInterval);
+    if(emojiSpamActive) clearInterval(emojiInterval);
+    document.body.style.transform = '';
+    document.body.style.background = '';
+    document.body.style.filter = '';
+    style.remove();
+    menu.remove();
+    window._4xFunnyMenuInjected = false;
+  };
+})();
